@@ -1,0 +1,20 @@
+{
+  "gear": {
+    "speed": 16,
+    "damage": 34,
+    "reload": 0.48,
+    "life": 2.2,
+    "radius": 0.28,
+    "bounces": 1
+  },
+  "vita": {
+    "player": 100,
+    "bot": 68,
+    "respawn": 2.4,
+    "grace": 1.6
+  },
+  "bots": {
+    "reload": 1.45,
+    "range": 16
+  }
+}

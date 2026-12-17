@@ -1,0 +1,14 @@
+{
+  "tatu": {
+    "maxSpeed": 9,
+    "reverseSpeed": 4.5,
+    "accel": 16,
+    "brake": 22,
+    "drag": 4,
+    "turnRate": 2.1,
+    "radius": 1.05,
+    "cameraDistance": 7.4,
+    "cameraHeight": 3.15,
+    "lookAhead": 2.4
+  }
+}
