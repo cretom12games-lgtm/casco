@@ -98,9 +98,10 @@ function Field({
       if (!s) return;
       s.pointer.x = e.clientX;
       s.pointer.y = e.clientY;
-      const dx = lastX == null ? e.movementX : e.clientX - lastX;
-      lastX = e.clientX;
-      s.pointer.dx += Math.max(-160, Math.min(160, dx));
+      const locked = document.pointerLockElement === el;
+      const dx = locked || lastX == null ? e.movementX : e.clientX - lastX;
+      if (!locked) lastX = e.clientX;
+      s.pointer.dx += Math.max(-2400, Math.min(2400, dx));
       s.pointer.seen = true;
     };
     const down = (e: PointerEvent) => {
@@ -112,6 +113,9 @@ function Field({
       s.pointer.y = e.clientY;
       s.pointer.seen = true;
       s.pointer.down = true;
+      if (followRef.current && document.pointerLockElement !== el) {
+        void el.requestPointerLock()?.catch(() => {});
+      }
     };
     const up = () => {
       const s = sessionRef.current;

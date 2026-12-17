@@ -173,7 +173,12 @@ function Sensitivity({ value, onChange }: { value: number; onChange: (next: numb
 }
 
 function lockMouse(on: boolean) {
-  if (!on && document.pointerLockElement) document.exitPointerLock();
+  const canvas = document.querySelector("canvas");
+  if (on && canvas && document.pointerLockElement !== canvas) {
+    void canvas.requestPointerLock()?.catch(() => {});
+  } else if (!on && document.pointerLockElement) {
+    document.exitPointerLock();
+  }
 }
 
 function Battle({
